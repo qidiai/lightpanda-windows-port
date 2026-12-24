@@ -7,8 +7,8 @@
         .v8 = .{
             // WIN-PORT FIX fork: adds Win64 sret ABI shims for dynamic/static
             // import in binding.cpp, plus CIPD python3 / GN / ninja path fixes.
-            .url = "https://github.com/dudq786/zig-v8-fork/archive/51fa34d60c8e5ff28e2e78a9b84a79dd85865211.tar.gz",
-            .hash = "v8-0.0.0-xddH6wGAAwBLfaZqSSXquY4S5fe9hqO8MKPRzwj1j5n5",
+            .url = "https://github.com/dudq786/zig-v8-fork/archive/dfaacfa8e4fce512d6d383e96791e2e269260239.tar.gz",
+            .hash = "v8-0.0.0-xddH6wGAAwB0oOY390SimAzsbCS342ZgLV2iQv1b6r1l",
         },
         // .v8 = .{ .path = "../zig-v8-fork" },
         .brotli = .{
