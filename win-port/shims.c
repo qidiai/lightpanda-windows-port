@@ -5,12 +5,27 @@
 #define WIN32_LEAN_AND_MEAN
 #include <windows.h>
 
-/* V8's chromium libc++ expects wcstold as dllimport (__imp_ indirect slot). */
+/* V8's chromium libc++ expects wcstold as dllimport (__imp_ indirect slot).
+ * WIN-PORT DEBUG: win-port/filtered-libs/ucrtd.lib has the strtold/wcstold
+ * import entries removed, so these shims are the only providers. */
 void *__imp_wcstold = (void *)wcstold;
 
 /* MSVC TLS machinery members removed from filtered msvcrt.lib (clashed with zig crt2.o). */
 char __tls_guard = 0;
 void __dyn_tls_on_demand_init(void *h) { (void)h; }
+
+#ifdef LP_WIN_PORT_DEBUG
+/* WIN-PORT DEBUG: msvcrtd.lib's _load_config_used and libmingw32's CFG
+ * support reference guard-dispatch slots whose defining members were dropped
+ * (they duplicate zig's mingw CRT). /guard:cf is disabled for this port (see
+ * windows-v8-compat.py), so inert slots are safe and satisfy the linker.
+ * Release links the unfiltered MSVC CRT which supplies these itself. */
+void __guard_dispatch_icall_dummy(void) {}
+void *__guard_xfg_check_icall_fptr = (void *)__guard_dispatch_icall_dummy;
+void *__guard_xfg_dispatch_icall_fptr = (void *)__guard_dispatch_icall_dummy;
+void *__guard_xfg_table_dispatch_icall_fptr = (void *)__guard_dispatch_icall_dummy;
+void *__castguard_check_failure_os_handled_fptr = (void *)__guard_dispatch_icall_dummy;
+#endif
 
 /* UCRT-only _strtold_l: mingw lacks it; locale arg ignored (C-locale parse). */
 long double _strtold_l(const char *s, char **e, void *loc)
