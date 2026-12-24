@@ -5,8 +5,10 @@
     .minimum_zig_version = "0.16.0",
     .dependencies = .{
         .v8 = .{
-            .url = "https://github.com/qidiai/zig-v8-fork/archive/3254c9ea61512c0ecaf7e7440b08e7d617df7edc.tar.gz",
-            .hash = "v8-0.0.0-xddH60uEAwCBMNYGkcnCaU6WhqHWG7tt92j0eCVae2Aq",
+            // WIN-PORT FIX fork: adds Win64 sret ABI shims for dynamic/static
+            // import in binding.cpp, plus CIPD python3 / GN / ninja path fixes.
+            .url = "https://github.com/dudq786/zig-v8-fork/archive/0c2d8d71506b7782b29269ef61d4d8df746b9b77.tar.gz",
+            .hash = "v8-0.0.0-xddH60mSAwBaNnjioAqp2FzQnODfS_5ogThagcGsv00w",
         },
         // .v8 = .{ .path = "../zig-v8-fork" },
         .brotli = .{

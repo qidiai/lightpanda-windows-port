@@ -15,12 +15,14 @@ Lightpanda Browser - Windows 原生版 (lightpanda-portable-windows-x64)
 --------
   lightpanda.exe version                          查看版本
   lightpanda.exe fetch <URL> --dump markdown      抓取网页并转 Markdown
+  lightpanda.exe fetch <URL> --ca-cert cacert.pem --dump html   https 需指定随包 CA 证书
   lightpanda.exe fetch <URL> --dump html|png|pdf  其他导出格式
   lightpanda.exe serve --port 9222                启动 CDP 服务（Puppeteer/Playwright 可连）
   lightpanda.exe fetch --help                     完整参数
 
   访问外网需代理时: 先设置环境变量 HTTP_PROXY / HTTPS_PROXY 再运行。
-  实测: fetch https://www.baidu.com --dump markdown 可直接出内容。
+  实测: fetch https://www.baidu.com --ca-cert cacert.pem --dump markdown 可直接出内容。
+  HTTPS 必须显式 --ca-cert cacert.pem（随包提供），否则报 CertificateHasInvalidBitString。
 
 运行时依赖
 ----------

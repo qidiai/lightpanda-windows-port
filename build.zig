@@ -124,6 +124,15 @@ pub fn build(b: *Build) !void {
         lightpanda_module.linkSystemLibrary("vcruntime", .{});
         lightpanda_module.linkSystemLibrary("dbghelp", .{});
         lightpanda_module.linkSystemLibrary("winmm", .{});
+        // WIN-PORT DEBUG: /MDd V8 pulls in the debug CRT import symbols.
+        // Release uses /MD and must NOT link the debug UCRT, so the debug-only
+        // link shims and CRT libs are gated on the optimize mode.
+        if (optimize == .Debug) {
+            lightpanda_module.linkSystemLibrary("ucrtd", .{});
+            lightpanda_module.addCMacro("LP_WIN_PORT_DEBUG", "1");
+        }
+        // Rust's std uses Win8 futex APIs from the SDK import lib.
+        lightpanda_module.linkSystemLibrary("synchronization", .{});
         lightpanda_module.addCSourceFile(.{ .file = b.path("win-port/shims.c") });
         const msvc_lib_x64 = try resolveMsvcLibX64(b);
         const win_sdk_libs = try resolveWinSdkLibs(b);
